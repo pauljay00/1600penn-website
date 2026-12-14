@@ -6,3 +6,4 @@ DESIGN.md
 node_modules
 .wrangler
 .gitignore
+.git

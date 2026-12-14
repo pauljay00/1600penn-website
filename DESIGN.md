@@ -30,6 +30,7 @@ Rules:
 ## Typography
 - **Barlow Condensed 800** (self-hosted) for every headline, number, grade letter and card title, always in caps. The red "scrawl" text (`.scrawl`, e.g. "Now you do.") is the same font, rotated -6°.
 - **Public Sans** (variable, self-hosted) for body text, labels and buttons.
+- **Playfair Display** (self-hosted) for the "1600 PENN" wordmark in the header only.
 
 | Token | Size | Use |
 |---|---|---|
@@ -50,9 +51,14 @@ Rules:
 - App screenshots use a 26px radius with a navy frame.
 
 ## Components (in `main.css`)
-- **Header.** A solid cream bar with a navy bottom rule, sticky. Logo and wordmark, three links (the current page is underlined in red), a gold **Donate** pill and a red **Get the app** pill. Below 980px it collapses into a Menu button.
+- **Header.** A solid cream bar with a navy bottom rule, sticky. The seal at 68px plus the wordmark: "1600" in Playfair Display over a tracked "— PENN —", mirroring the seal's own lettering (`--font-brand`, used only here). Links: How it works, Why it matters, FAQ, About the founder; then a gold **Donate** pill (goes straight to the amounts on the Support page, `#give`) and a red **Get the app** pill. Below 980px it collapses into a Menu button.
+- **Hero.** A full-width photo with the headline floating on the left over a navy fade. On phones the photo sits on top and the headline goes underneath on navy, so text never covers faces.
 - **Pen marks.** `.mark.mark-circle`, `.mark-under` and `.mark-strike` wrap a word and hold an inline SVG path that draws itself in (1.1s; instant when the visitor has reduced motion turned on). `.hl` is a gold highlighter stroke behind a word.
 - **Report card.** `.card`: white ruled paper with a pink margin line. `.card-row` holds a title, one line of text and `.boxes` (A–F). A circled box is `.x`. `.slip` is the small tilted card pinned on the hero photo. These are illustrations, never real results.
+- **How-it-works steps.** `.how-steps`: four numbered steps with red-pen circles joined by a dashed line; `.kinds` lists the three things you grade.
+- **Every-president cards.** `.term`: report-card strips for President No. 47, 48, 49, showing the app is for every president.
+- **Reasons.** `.reasons`: four white cards on why it's worth a minute a day.
+- **FAQ.** `.faq`: native `<details>` questions that open and close with a red plus sign. Works with the keyboard and without JavaScript.
 - **Ledger.** `.ledger`: big numbers with a label and one line of copy, on navy (the Gallup 88 / 1,000 / 0 facts).
 - **App screens.** `.screens` / `.screen`: cream cards with a navy border and a colored top edge, a number, title and copy above a full phone. They swipe sideways on phones and tablets, and sit in a 3×2 grid on wide screens.
 - **Photo band.** `.band`: a full-bleed photo with the headline and copy at the bottom over a navy fade. On phones, the photo sits above the text instead of behind it.
@@ -62,7 +68,8 @@ Rules:
 - **Footer.** Navy. Giant slogan, two columns of links, then the logo and the not-a-501(c)(3) disclaimer.
 
 ## Imagery
-- Young people doing civic things: checking the news together on the National Mall, debating on campus steps, speaking up at a town hall, a newspaper marked up in red pen. These four were generated with GPT Image 2 in Dec 2026 as illustrative stock-style photos. They show no logos, flags, campaign gear or real politicians, and they are never captioned as real 1600 Penn users.
+- Young people doing civic things: friends comparing grades in front of the U.S. Capitol (hero), a young woman grading on her phone at her desk (how it works), students debating on campus steps (photo band), and someone speaking up at a town hall (Support page). These were generated with GPT Image 2 in Dec 2026 as illustrative stock-style photos. They show no logos, flags, campaign gear or real politicians, and they are never captioned as real 1600 Penn users.
+- Any phone that shows the app must show a **real** app screen, never an invented one. The how-it-works photo was generated with a green screen and the real Grade screenshot was placed onto it; the founder photo's phone shows the real splash screen.
 - The only real photo is the founder, Brandon Watts, holding up the app (`supporter.webp`). It's used on the home founder section and the About page, and its alt text names him.
 - **App screenshots are never cropped.** Each phone shows in full, inside a navy frame. In a card, the title and description sit above the phone, the phone is pushed to the bottom, and every card in a row stretches to the same height. If the text gets longer, the card grows; the phone never shrinks or gets cut off.
 - Every number shown is real (see the repo's CLAUDE.md). Report-card illustrations show letters only, never scores.

@@ -4,6 +4,7 @@
 @font-face { font-family: "Barlow Condensed"; src: url("/assets/fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Barlow Condensed"; src: url("/assets/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Barlow Condensed"; src: url("/assets/fonts/barlow-condensed-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/assets/fonts/playfair-display-variable.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "Public Sans"; src: url("/assets/fonts/public-sans-variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Public Sans"; src: url("/assets/fonts/public-sans-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
@@ -31,6 +32,7 @@
 
   /* ---- Typography ---- */
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif-condensed, Impact, sans-serif;
+  --font-brand: "Playfair Display", Georgia, "Times New Roman", serif; /* wordmark only, matches the seal */
   --font-text: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --fs-mega: clamp(64px, 11vw, 168px);  /* hero only, display 800 caps, lh .86 */
   --fs-h1:   clamp(48px, 7vw, 104px);   /* section titles, display 800 caps, lh .9 */

@@ -1,0 +1,13 @@
+// Cloudflare Worker that serves the 1600penn.info website as static files.
+// In Cloudflare: Workers & Pages -> Create application -> Connect GitHub,
+// repo pauljay00/1600penn-website, branch main, root directory left empty,
+// no build command, deploy command "npx wrangler deploy".
+{
+  "name": "1600penn-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

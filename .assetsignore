@@ -1,0 +1,8 @@
+# Files in this folder that are not part of the public website
+wrangler.jsonc
+.assetsignore
+README.md
+DESIGN.md
+node_modules
+.wrangler
+.gitignore

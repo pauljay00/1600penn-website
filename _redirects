@@ -1,0 +1,8 @@
+# Old WordPress addresses -> new pages
+/wp-sitemap.xml           /sitemap.xml          301
+/wp-sitemap-*             /sitemap.xml          301
+/support                  /support-1600-penn/   301
+/donate                   /support-1600-penn/   301
+/privacy                  /privacy-policy/      301
+/about                    /about-the-founder/   301
+/app                      https://apps.apple.com/us/app/1600-penn/id6778544469  302

@@ -1,0 +1,66 @@
+/* 1600 PENN design tokens. Source of truth: website/DESIGN.md.
+   Pages use these names, never raw values. */
+
+@font-face { font-family: "Barlow Condensed"; src: url("/assets/fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("/assets/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("/assets/fonts/barlow-condensed-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("/assets/fonts/public-sans-variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("/assets/fonts/public-sans-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  /* ---- Color: brand (app + logo) ---- */
+  --c-navy-950: #0a192f;   /* app background: hero, footer, dark sections */
+  --c-navy-700: #0b3a6b;   /* logo navy: links, primary buttons on light */
+  --c-blue: #2563eb;       /* app blue (deepened for white text 5.2:1): tiles, focus on light */
+  --c-orange: #e17a00;     /* brand orange: tiles; navy text on it (5.9:1) */
+  /* ---- Color: pops ---- */
+  --c-red: #d91e36;        /* the pop: one red section + one tile; white text (5.0:1) */
+  --c-gold: #ffc93c;       /* the extra color: Donate/CTA pills (navy text 11.5:1), highlight words on navy */
+
+  /* ---- Color: neutrals ---- */
+  --c-cream: #fbf7ec;      /* default page background */
+  --c-white: #ffffff;
+  --c-ink: #0a192f;        /* body text on cream (= navy-950) */
+  --c-muted: #4f5b6b;      /* secondary text on cream */
+  --c-line: #e6dfcc;       /* borders on cream */
+  --c-paper-2: #f3ecd9;    /* second paper tone: alternating cream sections */
+  --c-rule: #cfdcec;       /* faint blue notebook rules on report-card paper */
+  --c-margin: #f2a7b1;     /* the pink margin line on report-card paper */
+  --c-on-dark-muted: #a9b8cc; /* secondary text on navy */
+  --c-focus: #ffc93c;      /* focus ring on dark; --c-blue on light */
+
+  /* ---- Typography ---- */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif-condensed, Impact, sans-serif;
+  --font-text: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fs-mega: clamp(64px, 11vw, 168px);  /* hero only, display 800 caps, lh .86 */
+  --fs-h1:   clamp(48px, 7vw, 104px);   /* section titles, display 800 caps, lh .9 */
+  --fs-h2:   clamp(36px, 4.4vw, 64px);  /* display 800 caps, lh .92 */
+  --fs-h3:   clamp(26px, 2.4vw, 34px);  /* tiles, display 800 caps, lh 1 */
+  --fs-lead: clamp(19px, 1.6vw, 22px);  /* text 500, lh 1.45 */
+  --fs-body: 18px;                       /* text 400, lh 1.6 */
+  --fs-small: 15px;
+  --fs-label: 14px;                      /* text 800 caps, tracking .12em */
+
+  /* ---- Spacing (8-based) ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px;
+  --section-y: clamp(72px, 10vw, 140px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --content-max: 1320px;
+  --text-max: 720px;
+
+  /* ---- Shape & depth ---- */
+  --r-pill: 999px;   /* all buttons, step pills, amount pills */
+  --r-tile: 6px;     /* cards, photos */
+  --r-phone: 26px;   /* app screenshots */
+  --shadow-phone: 0 20px 50px rgba(10, 25, 47, .35);
+  --shadow-paper: 0 2px 0 rgba(10,25,47,.08), 0 18px 40px rgba(10, 25, 47, .16);
+
+  --t-fast: 160ms;
+  --t-draw: 1100ms;  /* red-pen marks drawing in */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-draw: 0ms; }
+}

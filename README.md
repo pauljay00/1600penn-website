@@ -1,6 +1,6 @@
 # 1600penn.info — website
 
-Plain HTML/CSS, no build step. Hosted on **Cloudflare Workers** as static files (Worker `1600penn-site`, settings in `wrangler.jsonc`).
+Plain HTML/CSS, no build step. Hosted on **Cloudflare Workers** as static files (Worker `1600penn-website`, settings in `wrangler.jsonc`).
 This site replaced the old IONOS "MyWebsite Now" site in December 2026.
 
 ## Pages
@@ -34,7 +34,7 @@ python3 -m http.server 8080   # then open http://localhost:8080
 ## Deploy
 Cloudflare deploys automatically on every push to `main`.
 One-time setup in the Cloudflare dashboard: **Workers & Pages → Create application → Connect GitHub**, repository `pauljay00/1600penn-website`, then:
-- Project name: `1600penn-site` (must match `name` in `wrangler.jsonc`)
+- Project name: `1600penn-website` (must match `name` in `wrangler.jsonc`)
 - Build command: empty
 - Deploy command: `npx wrangler deploy`
 - Path (root directory): empty

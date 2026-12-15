@@ -21,17 +21,18 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/public-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/playfair-display-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/img/hero-capitol.webp" imagesrcset="/assets/img/hero-capitol-1400.webp 1400w, /assets/img/hero-capitol.webp 2688w" imagesizes="100vw">
-<link rel="stylesheet" href="/assets/tokens.css">
-<link rel="stylesheet" href="/assets/main.css">
+<link rel="preload" href="/assets/fonts/archivo-expanded-800-wordmark.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/hero-mall.webp" imagesrcset="/assets/img/hero-mall-1400.webp 1400w, /assets/img/hero-mall.webp 2752w" imagesizes="100vw" media="(min-width: 701px)">
+<link rel="preload" as="image" href="/assets/img/hero-mall-tall.webp" media="(max-width: 700px)">
+<link rel="stylesheet" href="/assets/tokens.css?v=4">
+<link rel="stylesheet" href="/assets/main.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="1600 Penn home"><img src="/assets/img/logo.png" alt="" width="68" height="68"><span class="wordmark" aria-hidden="true"><span class="wm-num">1600</span><span class="wm-penn">Penn</span></span></a>
+    <a class="brand" href="/" aria-label="1600 Penn home"><img src="/assets/img/logo.png" alt="" width="102" height="102"><span class="wordmark" aria-hidden="true">1600 <span class="wm-penn">Penn</span></span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/#how-it-works">How it works</a>
@@ -49,37 +50,94 @@
 <main id="main">
 
 <section class="hero">
-  <img class="hero-bg" src="/assets/img/hero-capitol.webp" srcset="/assets/img/hero-capitol-1400.webp 1400w, /assets/img/hero-capitol.webp 2688w" sizes="100vw" alt="Six young friends on the lawn in front of the U.S. Capitol at sunset, laughing, pointing at and comparing their phones, one giving a thumbs down" width="2688" height="1152" fetchpriority="high">
+  <picture>
+    <source media="(max-width: 700px)" srcset="/assets/img/hero-mall-tall.webp">
+    <img class="hero-bg" src="/assets/img/hero-mall.webp" srcset="/assets/img/hero-mall-1400.webp 1400w, /assets/img/hero-mall.webp 2752w" sizes="100vw" alt="Five young friends on the National Mall in front of the U.S. Capitol at sunset, laughing and comparing their phones, one giving a thumbs down" width="2752" height="1536" fetchpriority="high">
+  </picture>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="tag"><b>Free</b> Nonpartisan · on iPhone</span>
       <h1><span>Grade the</span><span>President.</span><span class="gold"><span class="mark mark-circle">Every day.<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M14 34 C10 12 70 4 120 6 C170 8 196 18 192 36 C188 54 130 58 86 57 C40 56 8 48 10 30 C12 18 40 10 70 8"/></svg></span></span></h1>
       <p class="lead"><strong>1600 Penn is a free app that lets any American grade the President, A through F, on what actually happened today.</strong> Every morning, everyone's grades are combined into one national report card and posted publicly on X, tagged @POTUS and @WhiteHouse.</p>
-      <ol class="steps" aria-label="How 1600 Penn works">
-        <li><b>1</b> Download free</li>
-        <li><b>2</b> Grade A through F</li>
-        <li><b>3</b> Posted to @POTUS on X</li>
-      </ol>
-      <div class="cta-row">
-        <a class="store-badge" href="https://apps.apple.com/us/app/1600-penn/id6778544469"><img src="/assets/img/app-store-badge.png" alt="Download 1600 Penn on the App Store" width="178" height="54"></a>
-        <a class="btn btn-ghost-light" href="#how-it-works">See how it works</a>
-      </div>
     </div>
   </div>
 </section>
 
-<section class="section every paper-2">
+<section class="hero-bar" aria-label="Get started">
   <div class="wrap">
-    <div>
+    <ol class="steps" aria-label="How 1600 Penn works">
+      <li><b>1</b><span>Download <em>free</em></span></li>
+      <li><b>2</b><span>Grade <em>A through F</em></span></li>
+      <li><b>3</b><span>Posted to <em>@POTUS on X</em></span></li>
+    </ol>
+    <div class="cta-row">
+      <a class="store-badge" href="https://apps.apple.com/us/app/1600-penn/id6778544469"><img src="/assets/img/app-store-badge.png" alt="Download 1600 Penn on the App Store" width="178" height="54"></a>
+      <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+    </div>
+  </div>
+</section>
+
+<section class="every">
+  <img class="every-bg" src="/assets/img/white-house-dusk.webp" alt="" width="2688" height="1520" loading="lazy">
+  <div class="wrap">
+    <div class="every-copy">
       <span class="label kicker">Not about one president</span>
-      <h2>This one. The next one. <span class="mark mark-under">Every one after.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8 C50 3 120 2 198 6"/></svg></span></h2>
+      <h2>This one. The next one. <span class="gold">Every one after.</span></h2>
       <p><strong>1600 Penn isn't for or against any president.</strong> Gallup stopped measuring presidential approval no matter who was in office. 1600 Penn picks up that job for good: every president, every party, graded by the people on the same A–F scale.</p>
       <p>Whoever wins the next election inherits the same report card, and the same daily post on their timeline.</p>
     </div>
-    <div class="terms" aria-hidden="true">
-      <div class="card term"><div><strong>President No. 47</strong><small>Being graded now</small></div><div class="boxes"><span>A</span><span>B</span><span>C</span><span>D</span><span>F</span></div></div>
-      <div class="card term"><div><strong>President No. 48</strong><small>Next</small></div><div class="boxes"><span>A</span><span>B</span><span>C</span><span>D</span><span>F</span></div></div>
-      <div class="card term"><div><strong>President No. 49</strong><small>And every one after</small></div><div class="boxes"><span>A</span><span>B</span><span>C</span><span>D</span><span>F</span></div></div>
+    <ol class="succession" aria-label="Every president, graded">
+      <li class="now"><span class="no">47</span><span class="what">Being graded now</span></li>
+      <li><span class="no">48</span><span class="what">Next</span></li>
+      <li><span class="no">49</span><span class="what">After that</span></li>
+      <li><span class="no">50</span><span class="what">And on</span></li>
+      <li class="more" aria-hidden="true"><span class="no">→</span><span class="what">Every one after</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section how" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label kicker">The people's report card</span>
+      <h2 class="title-xl">How it <span class="mark mark-under">works<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8 C50 3 120 2 198 6"/></svg></span></h2>
+      <p>Four steps, about a minute a day. Here's exactly what happens from the moment you open the app to the moment your grade lands on the President's timeline.</p>
+    </div>
+    <ol class="how-steps">
+      <li>
+        <div class="photo"><img src="/assets/img/step-download.webp" alt="A young man on a city bus holds up his phone showing the 1600 Penn home screen" width="900" height="1200" loading="lazy"></div>
+        <h3>Download the free app</h3>
+        <p>Get 1600 Penn on the App Store. No cost, no ads and no account needed. Open it and you're ready to grade.</p>
+      </li>
+      <li>
+        <div class="photo"><img src="/assets/img/step-grade.webp" alt="A young woman on campus steps holds up her phone showing the 1600 Penn grading screen" width="900" height="1200" loading="lazy"></div>
+        <h3>Grade what happened</h3>
+        <p>Each item starts with a short, plain summary of what the President actually did. Read it, then tap A, B, C, D or F. About 30 seconds.</p>
+      </li>
+      <li>
+        <div class="photo"><img src="/assets/img/step-compare.webp" alt="Two friends on a park bench look at the 1600 Penn dashboard on her phone" width="900" height="1200" loading="lazy"></div>
+        <h3>Join everyone else</h3>
+        <p>All grades add up to one honest national average, and every grade counts equally. See how you compare with your city, your state and the country.</p>
+      </li>
+      <li>
+        <div class="photo"><img src="/assets/img/step-post.webp" alt="A young man in a coffee shop holds up his phone showing the 1600 Penn Tag Reps screen" width="900" height="1200" loading="lazy"></div>
+        <h3>Posted where they'll see it</h3>
+        <p>Every morning at 9 AM Eastern, once enough citizens have graded, the report card posts on X, tagged <strong>@POTUS</strong> and <strong>@WhiteHouse</strong>. Turn on Tag Reps and your senators are tagged too.</p>
+      </li>
+    </ol>
+
+    <div class="grade-what">
+      <figure class="photo-lg">
+        <img src="/assets/img/grading-news.webp" alt="A young woman at her desk reads a news story about an executive order on her laptop, while grading it on the 1600 Penn app on her phone" width="1600" height="1195" loading="lazy">
+      </figure>
+      <div>
+        <h3 class="title-l">Three things to grade</h3>
+        <p class="sub">Read the news, then grade it. Everything comes with a plain summary and a link to the source.</p>
+        <ul class="kinds">
+          <li><strong>The news</strong>Real stories every day about what the President is doing: the economy, foreign policy, issues at home and leadership.</li>
+          <li><strong>Executive orders</strong>Every order signed since inauguration, pulled straight from the Federal Register, the U.S. government's official record, with a link to the original document.</li>
+          <li><strong>The weekly poll</strong>One focused question each week, asked to everyone. Your answer counts the same as anyone else's, wherever you live and whoever you voted for.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -97,54 +155,6 @@
       <li><span class="num">1,000</span><p><strong>Americans a day</strong>At its peak, Gallup interviewed about 1,000 U.S. adults every single day to produce its presidential approval number.</p></li>
       <li><span class="num">0</span><p><strong>Replacements</strong>When Gallup walked away, nothing took its place. No app. No platform. No same-day citizen score. Until 1600 Penn.</p></li>
     </ol>
-  </div>
-</section>
-
-<section class="section how" id="how-it-works">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="label kicker">How it works</span>
-      <h2 class="title-xl">The people's <span class="mark mark-under">report card<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8 C50 3 120 2 198 6"/></svg></span></h2>
-      <p>Four steps, about a minute a day. Here's exactly what happens from the moment you open the app to the moment your grade lands on the President's timeline.</p>
-    </div>
-    <div class="how-grid">
-      <ol class="how-steps">
-        <li>
-          <h3>Download the free app</h3>
-          <p>Get 1600 Penn on the App Store. There's no cost, no ads and no account needed. Open it and you're ready to grade.</p>
-        </li>
-        <li>
-          <h3>Grade what happened, A through F</h3>
-          <p>Every grade starts with a short, plain summary of what the President actually did. Read it, then tap A, B, C, D or F. <strong>There are three things to grade:</strong></p>
-          <ul class="kinds">
-            <li><strong>The news</strong>Real stories every day about what the President is doing: the economy, foreign policy, issues at home and leadership.</li>
-            <li><strong>Executive orders</strong>Every order signed since inauguration, pulled straight from the Federal Register, the U.S. government's official record, with a link to the original document.</li>
-            <li><strong>The weekly poll</strong>One focused question each week, asked to everyone. Your answer counts the same as anyone else's, wherever you live and whoever you voted for.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Your grade joins everyone else's</h3>
-          <p>All grades are added up into one honest national average, and every grade counts equally. On your dashboard you can see the President's current grade and how your grades compare with your city, your state and the whole country.</p>
-        </li>
-        <li>
-          <h3>It's posted where they'll see it</h3>
-          <p>Every morning at 9 AM Eastern, once enough citizens have graded, the national report card is posted publicly on X and tagged <strong>@POTUS</strong> and <strong>@WhiteHouse</strong>. Turn on Tag Reps and your U.S. senators are tagged by name too. Day after day, it builds a permanent public record.</p>
-        </li>
-      </ol>
-      <div class="how-side">
-        <figure>
-          <div class="print tilt-r"><img src="/assets/img/grading-laptop.webp" alt="A young woman at her desk holds up her phone showing the 1600 Penn grading screen, with A to F buttons under each executive order" width="1600" height="1195" loading="lazy"></div>
-          <figcaption>The Grade screen: each executive order with its summary, a link to the Federal Register, and A–F buttons.</figcaption>
-        </figure>
-        <div class="card" aria-hidden="true">
-          <div class="card-head"><strong>Report card</strong><span>Subject: The President of the United States</span></div>
-          <div class="card-row"><h3>The news</h3><p>Today's biggest stories</p><div class="boxes"><span>A</span><span>B</span><span>C</span><span>D</span><span>F</span></div></div>
-          <div class="card-row"><h3>Executive orders</h3><p>Every order, as it's signed</p><div class="boxes"><span>A</span><span>B</span><span>C</span><span>D</span><span>F</span></div></div>
-          <div class="card-row"><h3>The weekly poll</h3><p>One big question a week</p><div class="boxes"><span>A</span><span>B</span><span>C</span><span>D</span><span>F</span></div></div>
-          <p class="card-foot"><b>Every morning, 9 AM ET:</b> posted to @POTUS and @WhiteHouse on X.</p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -275,7 +285,7 @@
 
 <section class="section founder paper-2">
   <div class="wrap">
-    <div class="print tilt-l"><img src="/assets/img/supporter.webp" alt="Brandon Watts, founder of 1600 Penn, on a city sidewalk holding up his phone showing the 1600 Penn splash screen, and a newspaper" width="1400" height="939" loading="lazy"></div>
+    <div class="print tilt-l"><img src="/assets/img/supporter-splash.webp" alt="Brandon Watts, founder of 1600 Penn, on a city sidewalk holding up his phone showing the 1600 Penn splash screen, and a newspaper" width="1400" height="939" loading="lazy"></div>
     <div>
       <span class="label kicker">About the founder</span>
       <p class="quote">I'm not a pollster. I'm not a politician. I'm a <span class="mark mark-under red">filmmaker.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8 C50 3 120 2 198 6"/></svg></span></p>

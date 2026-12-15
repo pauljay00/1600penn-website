@@ -176,16 +176,39 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 800; text
 @media (max-width: 1100px) { .how-steps { grid-template-columns: 1fr 1fr; gap: 40px 28px; } }
 @media (max-width: 560px) { .how-steps { grid-template-columns: 1fr; } .how-steps .photo { aspect-ratio: 4 / 4.4; } }
 
-.grade-what { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(36px, 5vw, 80px); align-items: center; margin-top: clamp(72px, 9vw, 120px); padding-top: clamp(56px, 7vw, 96px); border-top: 2px solid var(--c-navy-950); }
-.photo-lg { margin: 0; border-radius: var(--r-tile); overflow: hidden; box-shadow: var(--shadow-paper); aspect-ratio: 4 / 3; }
-.photo-lg img { width: 100%; height: 100%; object-fit: cover; }
-.grade-what h3 { color: var(--c-navy-950); }
-.grade-what .sub { font-size: var(--fs-lead); line-height: 1.5; color: var(--c-muted); margin: 16px 0 0; }
-.kinds { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
-.kinds li { background: #fff; border: 2px solid var(--c-navy-950); border-left-width: 8px; border-radius: var(--r-tile); padding: 14px 18px; font-size: 16px; line-height: 1.5; color: var(--c-muted); }
-.kinds li strong { display: block; color: var(--c-navy-950); font: 800 22px/1.1 var(--font-display); text-transform: uppercase; margin-bottom: 4px; }
-.kinds li:nth-child(1) { border-left-color: var(--c-blue); } .kinds li:nth-child(2) { border-left-color: var(--c-red); } .kinds li:nth-child(3) { border-left-color: var(--c-gold); }
-@media (max-width: 900px) { .grade-what { grid-template-columns: 1fr; } }
+/* "Three things to grade": a full-bleed photo like the hero, words on the right over a navy fade.
+   The three kinds keep their colour key (blue / red / gold) as slanted marker ribbons, not boxes. */
+.grade-band { position: relative; color: #fff; background: var(--c-navy-950); min-height: min(100svh, 920px); display: flex; align-items: center; overflow: hidden; }
+.grade-bg { position: absolute; top: 0; left: calc(-1 * min(12vw, 230px)); width: calc(100% + min(12vw, 230px)); max-width: none; height: 100%; object-fit: cover; object-position: 0% 50%; }
+.grade-band::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(270deg, rgba(10,25,47,.94) 0%, rgba(10,25,47,.84) 34%, rgba(10,25,47,.35) 54%, rgba(10,25,47,0) 66%); }
+.grade-band .wrap { position: relative; z-index: 2; width: 100%; padding-top: var(--section-y); padding-bottom: var(--section-y); display: flex; justify-content: flex-end; }
+.grade-copy { max-width: 520px; text-align: right; }
+.grade-band h2 { font-size: var(--fs-h1); line-height: .9; }
+.grade-band .sub { font-size: var(--fs-lead); line-height: 1.5; color: #dbe4ef; margin: 20px 0 0 auto; max-width: 480px; }
+.grade-band .kicker { color: var(--c-gold); }
+.key { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 30px; counter-reset: kind; }
+.key li { counter-increment: kind; }
+.key h3 { margin: 0 0 10px; font-size: clamp(26px, 2.6vw, 36px); line-height: 1; }
+.key h3 span { display: inline-block; padding: 8px 18px 6px; transform: skewX(-10deg); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+.key h3 span::before { content: "0" counter(kind) "  "; white-space: pre; font-size: .6em; opacity: .75; vertical-align: .25em; }
+.key .k-blue h3 span { background: var(--c-blue); color: #fff; }
+.key .k-red h3 span { background: var(--c-red); color: #fff; }
+.key .k-gold h3 span { background: var(--c-gold); color: var(--c-navy-950); }
+.key p { margin: 0 0 0 auto; max-width: 460px; font-size: 17px; line-height: 1.55; color: #dbe4ef; }
+.key li { padding-right: 22px; border-right: 6px solid; }
+.key .k-blue { border-right-color: var(--c-blue); } .key .k-red { border-right-color: var(--c-red); } .key .k-gold { border-right-color: var(--c-gold); }
+@media (max-width: 900px) {
+  /* Phones and tablets: the photo on top as its own picture, the words below on navy, left-aligned. */
+  .grade-band { display: block; min-height: 0; }
+  .grade-bg { position: static; width: 100%; height: auto; aspect-ratio: 16 / 10; object-position: 30% 50%; }
+  .grade-band::before { display: none; }
+  .grade-band .wrap { display: block; padding-top: 48px; }
+  .grade-copy { text-align: left; max-width: none; }
+  .grade-band .sub, .key p { margin-left: 0; }
+  .key li { padding: 0 0 0 20px; border-right: 0; border-left: 6px solid; }
+  .key .k-blue { border-left-color: var(--c-blue); } .key .k-red { border-left-color: var(--c-red); } .key .k-gold { border-left-color: var(--c-gold); }
+}
 
 /* ---------- Home: every president (White House at dusk, the line of succession) ---------- */
 .every { position: relative; color: #fff; background: var(--c-navy-950); overflow: hidden; }
@@ -216,14 +239,28 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 800; text
   .succession .what { font-size: 11px; letter-spacing: .08em; }
 }
 
-/* ---------- Home: why it's worth it ---------- */
+/* ---------- Home: "Your voice, on the record" — a wide group photo at the Lincoln Memorial, the words and four boxes over its dusk sky ---------- */
+.voice { position: relative; color: #fff; background: var(--c-navy-950); overflow: hidden; }
+.voice-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.voice::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10,25,47,.78) 0%, rgba(10,25,47,.45) 45%, rgba(10,25,47,0) 70%); }
+.voice .wrap { position: relative; z-index: 2; padding-top: var(--section-y); padding-bottom: clamp(260px, 30vw, 460px); }
+.voice .section-head p { color: #dbe4ef; }
+.voice .kicker { color: var(--c-gold); }
 .reasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.reason { background: #fff; border: 2px solid var(--c-navy-950); border-radius: var(--r-tile); padding: 26px 24px; }
-.reason .n { font: 800 44px/1 var(--font-display); color: var(--c-red); }
-.reason h3 { font-size: 26px; line-height: 1; margin: 12px 0 10px; }
+.reason { background: #fff; color: var(--c-ink); border-top: 8px solid var(--c-red); border-radius: var(--r-tile); padding: 24px 22px; box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+.reason:nth-child(2) { border-top-color: var(--c-blue); } .reason:nth-child(3) { border-top-color: var(--c-gold); } .reason:nth-child(4) { border-top-color: var(--c-navy-950); }
+.reason .n { font: 800 40px/1 var(--font-display); color: var(--c-red); }
+.reason h3 { font-size: 26px; line-height: 1; margin: 10px 0 10px; color: var(--c-navy-950); }
 .reason p { font-size: 16px; line-height: 1.55; color: var(--c-muted); margin: 0; }
 @media (max-width: 1100px) { .reasons { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .reasons { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  /* Phones: the crowd shows as its own picture under the boxes. */
+  .voice-bg { position: static; height: auto; aspect-ratio: 16 / 9; object-position: 50% 100%; }
+  .voice { display: flex; flex-direction: column-reverse; }
+  .voice::before { display: none; }
+  .voice .wrap { padding-bottom: 48px; padding-top: 56px; }
+  .reasons { grid-template-columns: 1fr; }
+}
 
 /* ---------- FAQ ---------- */
 .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 6vw, 96px); align-items: start; }

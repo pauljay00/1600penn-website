@@ -30,7 +30,7 @@ Rules:
 ## Typography
 - **Barlow Condensed 800** (self-hosted) for every headline, number, grade letter and card title, always in caps. The red "scrawl" text (`.scrawl`, e.g. "Now you do.") is the same font, rotated -6°.
 - **Public Sans** (variable, self-hosted) for body text, labels and buttons.
-- **Archivo Expanded 800** (self-hosted, only the glyphs of "1600 Penn") for the wordmark in the header: "1600 Penn", two words on one line, "Penn" in red.
+- **Bodoni Moda 800 italic** (self-hosted, only the glyphs of "1600 Penn") for the wordmark in the header: "1600 Penn", two words on one line, "Penn" in red. Chosen to look like nothing else on the site.
 
 | Token | Size | Use |
 |---|---|---|
@@ -51,7 +51,7 @@ Rules:
 - App screenshots use a 26px radius with a navy frame.
 
 ## Components (in `main.css`)
-- **Header.** A solid cream bar with a navy bottom rule, sticky, 124px tall. The seal at 102px (78px on tablets, 64px on small phones) plus the "1600 Penn" wordmark.
+- **Header.** A solid cream bar with a navy bottom rule, sticky, 124px tall. The seal at 102px (78px on tablets, 64px on small phones) plus the "1600 Penn" wordmark. On the right: a red "Get the app" button (hidden on phones) and a round navy three-line menu button that opens a dropdown (the four links, Donate, Get the app) and turns into an X; Escape, a click outside or picking a link closes it.
 - **Hero.** A full-screen photo (everything under the header) with the headline and the one-paragraph explanation on top of it, over a navy fade. Phones get a tall photo (`hero-capitol-tall.webp`) with the words over its darker bottom. No pill or tag above the headline. Right under the photo, `.hero-bar`: a white strip with the three steps (red numbered circles), the App Store badge and "See how it works".
 - **Pen marks.** `.mark.mark-circle`, `.mark-under` and `.mark-strike` wrap a word and hold an inline SVG path that draws itself in (1.1s; instant when the visitor has reduced motion turned on). `.hl` is a gold highlighter stroke behind a word.
 - **No ruled paper.** Cards are plain white with a navy border. The old lined "report card" with a pink margin line was removed because it looked cheap; the A–F boxes now appear only once, in the band ("Hold your own side").

@@ -21,9 +21,9 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/public-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/archivo-expanded-800-wordmark.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/tokens.css?v=4">
-<link rel="stylesheet" href="/assets/main.css?v=4">
+<link rel="preload" href="/assets/fonts/bodoni-moda-italic-800-wordmark.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css?v=5">
+<link rel="stylesheet" href="/assets/main.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +31,8 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="1600 Penn home"><img src="/assets/img/logo.png" alt="" width="102" height="102"><span class="wordmark" aria-hidden="true">1600 <span class="wm-penn">Penn</span></span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="btn btn-red btn-sm header-cta" href="https://apps.apple.com/us/app/1600-penn/id6778544469">Get the app</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/#how-it-works">How it works</a>
       <a href="/#why">Why it matters</a>
@@ -104,10 +105,15 @@
 <script>
   (function () {
     var b = document.querySelector('.menu-btn'), n = document.getElementById('site-nav');
-    b.addEventListener('click', function () {
-      var open = n.classList.toggle('open');
+    function set(open) {
+      n.classList.toggle('open', open);
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+      b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    b.addEventListener('click', function (e) { e.stopPropagation(); set(!n.classList.contains('open')); });
+    n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', function (e) { if (!n.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
   })();
 </script>
 </body>

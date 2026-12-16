@@ -42,3 +42,10 @@ One-time setup in the Cloudflare dashboard: **Workers & Pages → Create applica
 Test locally the way Cloudflare serves it: `npx wrangler dev`.
 
 This repository is only the website. The iOS app and its backend live in `pauljay00/1600-penn`; changing files here does not affect Railway or the app.
+
+## Search (SEO)
+
+- Every page has its own title (under 70 characters) and description (under 160), a canonical link to `https://www.1600penn.info/...`, and a share card (`assets/img/share-card.jpg`, 1200×630).
+- The home page carries structured data (Organization, WebSite, the iPhone app as a free MobileApplication, and the FAQ). The About page describes Brandon Watts as founder. Never add ratings or review counts that don't come from real data.
+- `sitemap.xml` lists the five pages; update `<lastmod>` when a page changes.
+- When 1600penn.info moves to Cloudflare: make `1600penn.info` redirect (301) to `https://www.1600penn.info`, so there is one address. Then add the site to Google Search Console and Bing Webmaster Tools and submit `https://www.1600penn.info/sitemap.xml`.

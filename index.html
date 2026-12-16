@@ -26,11 +26,10 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/public-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bodoni-moda-italic-800-wordmark.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/img/hero-mall.webp" imagesrcset="/assets/img/hero-mall-1400.webp 1400w, /assets/img/hero-mall.webp 2752w" imagesizes="100vw" media="(min-width: 701px)">
 <link rel="preload" as="image" href="/assets/img/hero-mall-tall.webp" media="(max-width: 700px)">
-<link rel="stylesheet" href="/assets/tokens.css?v=6">
-<link rel="stylesheet" href="/assets/main.css?v=6">
+<link rel="stylesheet" href="/assets/tokens.css?v=7">
+<link rel="stylesheet" href="/assets/main.css?v=7">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -152,12 +151,13 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="1600 Penn home"><img src="/assets/img/logo-204.webp" alt="" width="102" height="102"><span class="wordmark" aria-hidden="true">1600 <span class="wm-penn">Penn</span></span></a>
+    <p class="term-clock"><span class="tc-label">Term clock</span><span class="tc-row"><span class="tc-days" data-term-days>766</span> <span class="tc-unit">days left<span class="tc-more"> in this term</span></span></span></p>
+    <a class="brand" href="/" aria-label="1600 Penn home"><img src="/assets/img/logo-204.webp" alt="" width="140" height="140"></a>
     <a class="btn btn-red btn-sm header-cta" href="https://apps.apple.com/us/app/1600-penn/id6778544469">Get the app</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
@@ -204,7 +204,9 @@
 
 <section class="every">
   <img class="every-bg" src="/assets/img/white-house-dusk.webp" srcset="/assets/img/white-house-dusk-1400.webp 1400w, /assets/img/white-house-dusk.webp 2688w" sizes="100vw" alt="" width="2688" height="1520" loading="lazy">
+  <figure class="every-phone"><img src="/assets/img/screen-home.webp" alt="The 1600 Penn app's home screen: Grade the President, Daily, with the term clock and a Start Grading Now button" width="600" height="1302" loading="lazy"></figure>
   <div class="wrap">
+    <div class="every-main">
     <div class="every-copy">
       <span class="label kicker">Not about one president</span>
       <h2>This one. The next one. <span class="gold">Every one after.</span></h2>
@@ -218,6 +220,7 @@
       <li><span class="no">50</span><span class="what">And on</span></li>
       <li class="more" aria-hidden="true"><span class="no">→</span><span class="what">Every one after</span></li>
     </ol>
+    </div>
   </div>
 </section>
 
@@ -266,6 +269,78 @@
         <li class="k-red"><h3><span>Executive orders</span></h3><p>Every order signed since inauguration, pulled straight from the Federal Register, the U.S. government's official record, with a link to the original document.</p></li>
         <li class="k-gold"><h3><span>The weekly poll</span></h3><p>One focused question each week, asked to everyone. Your answer counts the same as anyone else's, wherever you live and whoever you voted for.</p></li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo" aria-labelledby="demo-title">
+  <div class="wrap demo-grid">
+    <div class="demo-copy">
+      <span class="label kicker">Live sample</span>
+      <h2 class="title-xl" id="demo-title">See a minute <span class="mark mark-under">in the app<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8 C50 3 120 2 198 6"/></svg></span></h2>
+      <p class="demo-lead">This is a live, animated <strong>sample</strong> of the app, not a recording of a real person. Our made-up user goes from the home screen to posting their grades on X.</p>
+      <ol class="demo-steps">
+        <li class="is-on"><b>Open the app</b><span>Tap <em>Start Grading Now</em> on the home screen.</span></li>
+        <li><b>About you <i>(optional)</i></b><span>Our sample user: Independent, 18–24, Asian, student. Answers stay anonymous and feed the national breakdowns.</span></li>
+        <li><b>Grade the President</b><span>A to F on each executive order, straight from the Federal Register.</span></li>
+        <li><b>Post to X</b><span>Share your own grades from your own account. The combined national report card posts by itself every morning at 9 AM ET.</span></li>
+      </ol>
+      <button class="demo-toggle" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="txt">Pause demo</span></button>
+    </div>
+    <div class="demo-device" aria-hidden="true">
+      <div class="demo-phone">
+        <div class="demo-screen">
+          <div class="ds ds-home is-on">
+            <img src="/assets/img/screen-home.webp" alt="" width="600" height="1302" loading="lazy">
+            <span class="t" data-t="start" style="left:6%;top:76%;width:88%;height:5.6%"></span>
+          </div>
+          <div class="ds ds-about">
+            <div class="ab-head">
+              <span class="ab-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.7v-1.2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v1.2"/></svg></span>
+              <b>ABOUT YOU</b><span>Help Us Understand Your Perspective</span>
+            </div>
+            <p class="ab-why">Optional, but every answer sharpens the picture. Your grades are counted in <b>anonymous</b> national breakdowns.</p>
+            <div class="ab-sec"><span class="ab-ic" style="--ic:#8b5cf6"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Political affiliation</div>
+            <div class="ab-party">
+              <span style="--p:#ef4444">Republican</span><span style="--p:#3b82f6">Democrat</span><span style="--p:#8b5cf6" data-t="party">Independent</span><span style="--p:#f59e0b">Other</span>
+            </div>
+            <div class="ab-sec"><span class="ab-ic" style="--ic:#eab308"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Age group</div>
+            <div class="ab-field" data-t="age" data-v="18-24">Select Age Group</div>
+            <div class="ab-sec"><span class="ab-ic" style="--ic:#22c55e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>Ethnicity</div>
+            <div class="ab-field" data-t="eth" data-v="Asian">Select Ethnicity</div>
+            <div class="ab-sec"><span class="ab-ic" style="--ic:#60a5fa"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>Employment</div>
+            <div class="ab-field" data-t="emp" data-v="Student">Select Employment Status</div>
+            <span class="ab-continue" data-t="continue">Continue</span>
+          </div>
+          <div class="ds ds-grade">
+            <img src="/assets/img/screen-grade.webp" alt="" width="600" height="1302" loading="lazy">
+            <span class="g g-b" data-t="g1" data-g="B" style="left:24.8%;top:34.7%"></span>
+            <span class="g g-a" data-t="g2" data-g="A" style="left:7.2%;top:54.3%"></span>
+            <span class="g g-c" data-t="g3" data-g="C" style="left:42.4%;top:76%"></span>
+          </div>
+          <div class="ds ds-share">
+            <div class="sh-top"><b>GRADE THE POTUS</b><span>3 orders graded today</span></div>
+            <div class="sh-card">
+              <span class="sh-k">Your voice · going public</span>
+              <b>Your grades are in the next national tally.</b>
+              <p>Every morning at 9 AM ET, citizens' grades, including yours, post to X as one combined national tally, tagging <i>@POTUS</i> and <i>@WhiteHouse</i>, so the data travels.</p>
+            </div>
+            <p class="sh-note">Want to post right now? This shares <b>your own</b> grades from <b>your</b> X account, separate from the daily national tally.</p>
+            <span class="sh-btn" data-t="share"><svg class="x" viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.3zm-1.2 17.9h1.9L7.1 4.2H5.1z"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span class="a">Post my grades to my X</span><span class="b">Shared to X</span></span>
+            <span class="sh-tabs"></span>
+          </div>
+          <div class="ds ds-x">
+            <div class="x-bar"><span>Cancel</span><span class="x-post" data-t="post">Post</span></div>
+            <div class="x-body">
+              <span class="x-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+              <p>I just graded 3 of the President's executive actions on 1600 PENN.<br><br>See the record and grade them 👉 <a>https://apps.apple.com/app/id6778544469</a><br><br><a>@POTUS</a> <a>@WhiteHouse</a> <a>@pewresearch</a> <a>@axios</a> <a>#GradeThePOTUS</a></p>
+            </div>
+            <div class="x-foot"><span>🌐 Everyone can reply</span></div>
+          </div>
+          <span class="demo-dot"></span>
+        </div>
+      </div>
+      <p class="demo-caption">Sample illustration · not real grades</p>
     </div>
   </div>
 </section>
@@ -485,5 +560,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
   })();
 </script>
+<script src="/assets/site.js?v=7" defer></script>
+<script src="/assets/home.js?v=7" defer></script>
 </body>
 </html>

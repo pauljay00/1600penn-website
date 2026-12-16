@@ -29,7 +29,7 @@
 <link rel="preload" as="image" href="/assets/img/hero-mall.webp" imagesrcset="/assets/img/hero-mall-1400.webp 1400w, /assets/img/hero-mall.webp 2752w" imagesizes="100vw" media="(min-width: 701px)">
 <link rel="preload" as="image" href="/assets/img/hero-mall-tall.webp" media="(max-width: 700px)">
 <link rel="stylesheet" href="/assets/tokens.css?v=7">
-<link rel="stylesheet" href="/assets/main.css?v=7">
+<link rel="stylesheet" href="/assets/main.css?v=8">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -277,13 +277,16 @@
   <div class="wrap demo-grid">
     <div class="demo-copy">
       <span class="label kicker">Live sample</span>
-      <h2 class="title-xl" id="demo-title">See a minute <span class="mark mark-under">in the app<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8 C50 3 120 2 198 6"/></svg></span></h2>
-      <p class="demo-lead">This is a live, animated <strong>sample</strong> of the app, not a recording of a real person. Our made-up user goes from the home screen to posting their grades on X.</p>
+      <h2 class="title-xl" id="demo-title">Take a tour <span class="mark mark-under">of the app<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8 C50 3 120 2 198 6"/></svg></span></h2>
+      <p class="demo-lead">This is a live, animated <strong>sample</strong> of the app, not a recording of a real person. Follow our made-up user from the home screen through every tab.</p>
       <ol class="demo-steps">
-        <li class="is-on"><b>Open the app</b><span>Tap <em>Start Grading Now</em> on the home screen.</span></li>
-        <li><b>About you <i>(optional)</i></b><span>Our sample user: Independent, 18–24, Asian, student. Answers stay anonymous and feed the national breakdowns.</span></li>
-        <li><b>Grade the President</b><span>A to F on each executive order, straight from the Federal Register.</span></li>
-        <li><b>Post to X</b><span>Share your own grades from your own account. The combined national report card posts by itself every morning at 9 AM ET.</span></li>
+        <li class="is-on"><b>Open the app</b><span>Tap <em>Start Grading Now</em>.</span></li>
+        <li><b>About you <i>(optional)</i></b><span>Independent, 18–24, Asian, student. Anonymous.</span></li>
+        <li><b>Grade all three</b><span>The weekly poll, today's news and executive orders. Graded cards drop off the list.</span></li>
+        <li><b>Post to X</b><span>Share your own grades from your own account.</span></li>
+        <li><b>Dashboard</b><span>How your grades compare with your city, state and country.</span></li>
+        <li><b>Record &amp; profile</b><span>A receipt for every day you grade, and your anonymous profile.</span></li>
+        <li><b>Support</b><span>Chip in if you want. It unlocks nothing; the app stays free.</span></li>
       </ol>
       <button class="demo-toggle" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="txt">Pause demo</span></button>
     </div>
@@ -312,22 +315,36 @@
             <div class="ab-field" data-t="emp" data-v="Student">Select Employment Status</div>
             <span class="ab-continue" data-t="continue">Continue</span>
           </div>
-          <div class="ds ds-grade">
-            <img src="/assets/img/screen-grade.webp" alt="" width="600" height="1302" loading="lazy">
-            <span class="g g-b" data-t="g1" data-g="B" style="left:24.8%;top:34.7%"></span>
-            <span class="g g-a" data-t="g2" data-g="A" style="left:7.2%;top:54.3%"></span>
-            <span class="g g-c" data-t="g3" data-g="C" style="left:42.4%;top:76%"></span>
-          </div>
-          <div class="ds ds-share">
-            <div class="sh-top"><b>GRADE THE POTUS</b><span>3 orders graded today</span></div>
-            <div class="sh-card">
-              <span class="sh-k">Your voice · going public</span>
-              <b>Your grades are in the next national tally.</b>
-              <p>Every morning at 9 AM ET, citizens' grades, including yours, post to X as one combined national tally, tagging <i>@POTUS</i> and <i>@WhiteHouse</i>, so the data travels.</p>
+          <div class="ds ds-wire" data-tabbar="wire">
+            <div class="w-head"><div><b>GRADE THE POTUS</b><span class="w-sub"></span></div><span class="w-donate">&#9829; Donate</span></div>
+            <div class="w-tabs"><span data-wtab="news" data-t="wt-news">News</span><span data-wtab="orders" data-t="wt-orders">Orders</span><span data-wtab="poll" data-t="wt-poll">Poll</span></div>
+            <div class="w-view">
+              <div class="w-panel" data-panel="poll"><div class="w-scroll">
+                <h3 class="w-title" style="--tc:#8b5cf6">Weekly Poll</h3><p class="w-tsub">One considered grade a week</p>
+                <article class="w-card w-poll" data-card="p1"><span class="w-qn">Overall Job Performance</span><h4>How well is the President performing the duties of Commander-in-Chief?</h4><span class="gb"><i data-g="A">A</i><i data-g="B">B</i><i data-g="C">C</i><i data-g="D">D</i><i data-g="F">F</i></span></article>
+                <article class="w-card w-poll" data-card="p2"><span class="w-qn">Economic Management</span><h4>Grade the President's handling of the economy: jobs, prices and growth.</h4><span class="gb"><i data-g="A">A</i><i data-g="B">B</i><i data-g="C">C</i><i data-g="D">D</i><i data-g="F">F</i></span></article>
+                <article class="w-card w-poll" data-card="p3"><span class="w-qn">Immigration Policy</span><h4>Grade the President's handling of immigration and border security.</h4><span class="gb"><i data-g="A">A</i><i data-g="B">B</i><i data-g="C">C</i><i data-g="D">D</i><i data-g="F">F</i></span></article>
+                <article class="w-card w-poll" data-card="p4"><span class="w-qn">Foreign Affairs</span><h4>Grade the President's management of U.S. relations abroad.</h4><span class="gb"><i data-g="A">A</i><i data-g="B">B</i><i data-g="C">C</i><i data-g="D">D</i><i data-g="F">F</i></span></article>
+              </div></div>
+              <div class="w-panel" data-panel="news"><div class="w-scroll">
+                <h3 class="w-title" style="--tc:#f59e0b">Today's News</h3><p class="w-tsub">Stories about what the President did</p>
+                <article class="w-card w-news" data-card="n1"><div class="w-meta"><span class="w-topic" style="--tc:#22c55e">Economy</span><span>Sample story</span></div><h4>President signs order to strengthen customs enforcement</h4><p>A plain summary of what the order does and who it affects, with a link to the source.</p><div class="w-foot"><span>2h ago</span><span class="w-read">Read</span></div><span class="gb"><i data-g="A">A</i><i data-g="B">B</i><i data-g="C">C</i><i data-g="D">D</i><i data-g="F">F</i></span></article>
+                <article class="w-card w-news" data-card="n2"><div class="w-meta"><span class="w-topic" style="--tc:#8b5cf6">Leadership</span><span>Sample story</span></div><h4>White House outlines plan for quantum technology</h4><p>What was announced, in two sentences, so you can grade the decision, not the spin.</p><div class="w-foot"><span>5h ago</span><span class="w-read">Read</span></div><span class="gb"><i data-g="A">A</i><i data-g="B">B</i><i data-g="C">C</i><i data-g="D">D</i><i data-g="F">F</i></span></article>
+                <article class="w-card w-news" data-card="n3"><div class="w-meta"><span class="w-topic" style="--tc:#3b82f6">Foreign Policy</span><span>Sample story</span></div><h4>President meets allies on trade and security</h4><p>Another story waiting for a grade.</p><div class="w-foot"><span>8h ago</span><span class="w-read">Read</span></div><span class="gb"><i data-g="A">A</i><i data-g="B">B</i><i data-g="C">C</i><i data-g="D">D</i><i data-g="F">F</i></span></article>
+              </div></div>
+              <div class="w-panel" data-panel="orders"><div class="w-scroll">
+                <h3 class="w-title" style="--tc:#ef4444">Executive Orders</h3><p class="w-tsub">Every order since inauguration</p>
+                <article class="w-card w-eo" data-card="o1"><div class="w-meta"><span class="w-topic" style="--tc:#8b5cf6">Leadership</span><span>Presidential Document</span><span class="w-date">Jun 29</span></div><h4>Advancing Regenerative Agriculture and Strengthening American Farm Resilience</h4><p>Official presidential document published in the Federal Register on June 30, 2026.</p><div class="w-foot"><span></span><span class="w-read">Federal Register</span></div><span class="gb"><i data-g="A">A</i><i data-g="B">B</i><i data-g="C">C</i><i data-g="D">D</i><i data-g="F">F</i></span></article>
+                <article class="w-card w-eo" data-card="o2"><div class="w-meta"><span class="w-topic" style="--tc:#8b5cf6">Leadership</span><span>Presidential Document</span><span class="w-date">Jun 24</span></div><h4>Ushering in the Next Frontier of Quantum Innovation</h4><p>Official presidential document published in the Federal Register on June 25, 2026.</p><div class="w-foot"><span></span><span class="w-read">Federal Register</span></div><span class="gb"><i data-g="A">A</i><i data-g="B">B</i><i data-g="C">C</i><i data-g="D">D</i><i data-g="F">F</i></span></article>
+                <div class="sh-card">
+                  <span class="sh-k">Your voice · going public</span>
+                  <b>Your grades are in the next national tally.</b>
+                  <p>Every morning at 9 AM ET, citizens' grades, including yours, post to X as one combined national tally, tagging <i>@POTUS</i> and <i>@WhiteHouse</i>.</p>
+                </div>
+                <p class="sh-note">Want to post right now? This shares <b>your own</b> grades from <b>your</b> X account.</p>
+                <span class="sh-btn" data-t="share"><svg class="x" viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.3zm-1.2 17.9h1.9L7.1 4.2H5.1z"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span class="a">Post my grades to my X</span><span class="b">Shared to X</span></span>
+              </div></div>
             </div>
-            <p class="sh-note">Want to post right now? This shares <b>your own</b> grades from <b>your</b> X account, separate from the daily national tally.</p>
-            <span class="sh-btn" data-t="share"><svg class="x" viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.3zm-1.2 17.9h1.9L7.1 4.2H5.1z"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span class="a">Post my grades to my X</span><span class="b">Shared to X</span></span>
-            <span class="sh-tabs"></span>
           </div>
           <div class="ds ds-x">
             <div class="x-bar"><span>Cancel</span><span class="x-post" data-t="post">Post</span></div>
@@ -337,6 +354,31 @@
             </div>
             <div class="x-foot"><span>🌐 Everyone can reply</span></div>
           </div>
+          <div class="ds ds-dash" data-tabbar="dash"><img src="/assets/img/screen-dashboard.webp" alt="" width="600" height="1326" loading="lazy"><span class="t" data-t="dash-record" style="left:43%;top:56%;width:36%;height:11%"></span></div>
+          <div class="ds ds-record" data-tabbar="record"><div class="w-scroll">
+            <div class="r-head"><div><b>PUBLIC RECORD</b><span>Your receipts. Every grade you've put on the record.</span></div><span class="r-tag">Tag Reps</span></div>
+            <div class="r-voice"><span class="r-k"><em>&#120143;</em> Your voice · public record</span><div class="r-big"><b>4</b><span>X posts include your grade</span></div><p>Every grade you submit feeds the daily national tally, posted to X tagging <i>@POTUS</i> and <i>@WhiteHouse</i>.</p><div class="r-pend">&#9719; 1 submission pending tomorrow's 9 AM ET post</div></div>
+            <span class="r-label">Receipts</span>
+            <div class="rc" style="--ac:#fbbf24"><div class="rc-strip"><span>OFFICIAL · PUBLIC RECORD</span><em>POSTS NEXT 9 AM ET</em></div><div class="rc-body"><span class="rc-g" style="--gc:#f97316">B</span><div><b data-day="0"></b><span>7 grades submitted · 4:12 PM</span></div></div><div class="rc-id"><span>CONFIRMATION</span><code>1600-SAMPLE-7F3K</code></div></div>
+            <div class="rc" style="--ac:#22c55e"><div class="rc-strip"><span>OFFICIAL · PUBLIC RECORD</span><em>PUBLIC ON X</em></div><div class="rc-body"><span class="rc-g" style="--gc:#3b82f6">C</span><div><b data-day="1"></b><span>5 grades submitted · 8:40 PM</span></div></div><div class="rc-id"><span>CONFIRMATION</span><code>1600-SAMPLE-2Q9D</code></div></div>
+            <div class="rc" style="--ac:#22c55e"><div class="rc-strip"><span>OFFICIAL · PUBLIC RECORD</span><em>PUBLIC ON X</em></div><div class="rc-body"><span class="rc-g" style="--gc:#f97316">B</span><div><b data-day="2"></b><span>4 grades submitted · 12:05 PM</span></div></div><div class="rc-id"><span>CONFIRMATION</span><code>1600-SAMPLE-8M1C</code></div></div>
+          </div></div>
+          <div class="ds ds-profile" data-tabbar="profile"><div class="w-scroll">
+            <div class="pf-head"><b>PROFILE</b><span>Your Grading Identity</span></div>
+            <div class="pf-id"><span class="pf-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><b>Anonymous Grader</b><span>Verified Citizen</span></div>
+            <div class="pf-row-h"><b>Your Demographics</b><span>Edit</span></div>
+            <div class="pf-list">
+              <div><span style="--ic:#8b5cf6">Party</span><b>Independent</b></div>
+              <div><span style="--ic:#eab308">Age group</span><b>18-24</b></div>
+              <div><span style="--ic:#22c55e">Ethnicity</span><b>Asian</b></div>
+              <div><span style="--ic:#60a5fa">Employment</span><b>Student</b></div>
+            </div>
+            <div class="pf-private"><b>Your identity stays private</b><span>You're an anonymous ID, not a name. Your data is never sold.</span></div>
+            <b class="pf-set">Settings</b>
+            <div class="pf-list pf-settings"><div><span>Notifications<small>Daily reminders &amp; alerts</small></span></div><div><span>Help &amp; FAQ<small>How grading works</small></span></div></div>
+          </div></div>
+          <div class="ds ds-support" data-tabbar="support"><img src="/assets/img/screen-support.webp" alt="" width="600" height="1331" loading="lazy"></div>
+          <nav class="demo-tabbar"><span class="tb" data-tab="home" data-t="tab-home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</span><span class="tb" data-tab="wire" data-t="tab-wire"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Wire</span><span class="tb" data-tab="dash" data-t="tab-dash"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Dash</span><span class="tb" data-tab="record" data-t="tab-record"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h4"/></svg>Record</span><span class="tb" data-tab="profile" data-t="tab-profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</span><span class="tb" data-tab="support" data-t="tab-support"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Support</span></nav>
           <span class="demo-dot"></span>
         </div>
       </div>
@@ -561,6 +603,6 @@
   })();
 </script>
 <script src="/assets/site.js?v=7" defer></script>
-<script src="/assets/home.js?v=7" defer></script>
+<script src="/assets/home.js?v=8" defer></script>
 </body>
 </html>

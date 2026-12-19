@@ -27,8 +27,8 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 800; text
 .mark > svg path { stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: draw var(--t-draw) var(--ease) .35s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .mark > svg path { animation: none; stroke-dashoffset: 0; } }
-.mark-circle > svg { left: -7%; top: -16%; width: 114%; height: 132%; stroke-width: 5; }
-@media (max-width: 600px) { .mark-circle > svg { left: -3%; width: 106%; stroke-width: 4; } }
+.mark-circle > svg { left: -11%; top: -30%; width: 122%; height: 160%; stroke-width: 5; }
+@media (max-width: 600px) { .mark-circle > svg { left: -12%; top: -36%; width: 124%; height: 172%; stroke-width: 4; } }
 .mark-under > svg { left: -2%; bottom: -.18em; width: 104%; height: .35em; stroke-width: 5; }
 .mark-strike > svg { left: -4%; top: 38%; width: 108%; height: .3em; stroke-width: 7; }
 .scrawl { font: 800 1em/1 var(--font-display); color: var(--c-red); text-transform: uppercase; display: inline-block; transform: rotate(-6deg); }
